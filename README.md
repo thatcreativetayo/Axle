@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Axle
 
-## Getting Started
+Axle is an AI workspace interface for creating and working with software. This repository contains the web application: the product shell, workspace UI, conversation and output rendering, templates, settings, and client-side integrations.
 
-First, run the development server:
+> This README describes the application in this repository. It does not claim that every provider, tool, or backend workflow is deployed or production-ready.
+
+## Stack
+
+- Next.js 16 App Router
+- React 19 and TypeScript
+- Tailwind CSS 4
+- AI SDK React
+- Zustand
+- Framer Motion
+- Recharts
+
+## Requirements
+
+- Node.js compatible with the installed Next.js version
+- pnpm (recommended; use the package manager and lockfile already present in the repository)
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/thatcreativetayo/Axle.git
+cd Axle
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start the local development server |
+| `pnpm build` | Create a production build |
+| `pnpm start` | Serve the production build |
+| `pnpm lint` | Run ESLint |
 
-## Learn More
+## Application areas
 
-To learn more about Next.js, take a look at the following resources:
+The frontend is organized around the AI workspace experience:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Workspace and conversation surfaces
+- Message and generated-output rendering
+- Tool and integration presentation
+- Templates and reusable starting points
+- Account and application settings
+- Supporting dashboard visualizations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The UI uses the AI SDK React package and a Socket.IO client dependency. Configure the corresponding services in the environment where the app is deployed; do not commit API keys or private credentials.
 
-## Deploy on Vercel
+## Configuration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Environment variables depend on the services enabled by the deployment. Before running against live services, inspect the relevant integration/client modules and provide their required values through your local environment. Never put secrets in `NEXT_PUBLIC_*` variables: Next.js exposes those values to the browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project status
+
+This repository is the Axle web client. Treat server-side execution, provider credentials, persistence, and deployment infrastructure as separate concerns unless they are present and configured in the target environment.
+
+## Contributing
+
+1. Install dependencies.
+2. Run `pnpm dev`.
+3. Run `pnpm lint` and `pnpm build` before submitting changes.
+4. Describe any required external services and environment variables in the pull request.
+
+## License
+
+No license is declared in the current package manifest. Contact the repository owner before reusing or redistributing the code.
